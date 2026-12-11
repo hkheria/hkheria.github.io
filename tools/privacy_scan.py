@@ -24,7 +24,7 @@ import re
 import subprocess
 import sys
 
-VERSION = "2"
+VERSION = "3"
 ALLOW_MARK = "privacy-scan: allow"
 SELF = "tools/privacy_scan.py"
 ALWAYS_EXCLUDE = [SELF, ".privacy-scan.json", "package-lock.json", "*.min.js"]
@@ -188,7 +188,7 @@ def parse_diff(diff):
 
 def _git(root, *args):
     return subprocess.run(["git", "-C", root, *args], check=True, capture_output=True,
-                          text=True, encoding="utf-8", errors="replace").stdout
+                          text=True, encoding="utf-8", errors="replace", timeout=120).stdout
 
 
 def _changed_names(root, diff_args):

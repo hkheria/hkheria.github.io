@@ -27,4 +27,8 @@ Public site (served by GitHub Pages): home, privacy policy and terms for the Hea
 - **CI and privacy:** tests run in `.github/workflows/checks.yml` and must pass. `tools/privacy_scan.py` runs on every PR
   and push to main and as a pre-commit hook once `git config core.hooksPath tools/hooks` is set. Fix a finding (or mark
   a true false positive); never bypass it. Secrets live in env vars / Script Properties only; keep `.env.example` current.
+- **Bounded runs:** every call to an outside program has a timeout; every CI job has `timeout-minutes` and a pinned
+  runner (no `*-latest`). A CI failure that looks random is reproduced in the CI image before it is retried.
+- **Build map:** keep the project's build map Artifact (`STANDARDS.md` rule 9, from Sentinel's `templates/build-map.html`)
+  current: refresh it in the session that closes or starts a milestone. Unknown facts stay `unknown`.
 <!-- sentinel:standards:end -->

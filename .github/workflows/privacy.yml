@@ -14,7 +14,8 @@ permissions:
 
 jobs:
   scan:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-26.04          # pinned (rule 10): move it on purpose, not when GitHub does
+    timeout-minutes: 5            # default is 360 min of billed time if something hangs
     steps:
       - uses: actions/checkout@v5
         with:
